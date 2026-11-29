@@ -15,11 +15,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # renovate: datasource=docker depName=moby/buildkit
-      BUILDKIT_VERSION: v0.35.1-rootless
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - id: tag
+        run: echo "v=$(awk -F= '/^ARG BUILDKIT_VERSION=/ {print $2}' buildkit-rootless/Dockerfile)-rootless" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
 
@@ -39,6 +39,6 @@ jobs:
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
             ghcr.io/bl4ko/buildkit-rootless:latest
-            ghcr.io/bl4ko/buildkit-rootless:${{ env.BUILDKIT_VERSION }}
+            ghcr.io/bl4ko/buildkit-rootless:${{ steps.tag.outputs.v }}
           cache-from: type=gha,scope=buildkit-rootless
           cache-to: type=gha,scope=buildkit-rootless,mode=max

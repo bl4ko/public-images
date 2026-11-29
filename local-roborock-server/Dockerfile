@@ -1,6 +1,6 @@
 FROM python:3.13-slim AS build
 
-ARG LOCAL_ROBOROCK_SERVER_REF
+ARG LOCAL_ROBOROCK_SERVER_REF=c836f4f0d25cd864ef6a079214ba73975c8ebe06
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \

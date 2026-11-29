@@ -38,7 +38,6 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
-            ghcr.io/bl4ko/caddy-cloudflare:latest
             ghcr.io/bl4ko/caddy-cloudflare:${{ steps.tag.outputs.v }}
           cache-from: type=gha,scope=caddy-cloudflare
           cache-to: type=gha,scope=caddy-cloudflare,mode=max

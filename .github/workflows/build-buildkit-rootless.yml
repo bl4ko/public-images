@@ -38,7 +38,6 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
-            ghcr.io/bl4ko/buildkit-rootless:latest
             ghcr.io/bl4ko/buildkit-rootless:${{ steps.tag.outputs.v }}
           cache-from: type=gha,scope=buildkit-rootless
           cache-to: type=gha,scope=buildkit-rootless,mode=max

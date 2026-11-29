@@ -15,11 +15,6 @@ repos:
     hooks:
       - id: gitleaks
 
-  - repo: https://github.com/streetsidesoftware/cspell-cli
-    rev: v10.5.0
-    hooks:
-      - id: cspell
-
   - repo: local
     hooks:
       - id: conventional-commit

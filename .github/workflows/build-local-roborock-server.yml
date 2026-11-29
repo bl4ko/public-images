@@ -39,7 +39,6 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
-            ghcr.io/bl4ko/local-roborock-server:latest
             ghcr.io/bl4ko/local-roborock-server:${{ env.LOCAL_ROBOROCK_SERVER_REF }}
           cache-from: type=gha,scope=local-roborock-server
           cache-to: type=gha,scope=local-roborock-server,mode=max

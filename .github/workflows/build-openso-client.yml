@@ -46,6 +46,10 @@ jobs:
             echo "version=$version"
             echo "tree=$tree"
           } >> "$GITHUB_OUTPUT"
+          if [ "$PUBLISH" != 'true' ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if out=$(skopeo inspect --override-os linux --override-arch amd64 "docker://$IMAGE:$version" 2>&1); then
             published=$(printf '%s' "$out" | jq -r --arg k "$CONTEXT_LABEL" '.Labels[$k] // ""')
             if [ "$published" != "$tree" ]; then

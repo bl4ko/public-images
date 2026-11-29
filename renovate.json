@@ -28,7 +28,7 @@
         "openso-client/**",
         "openso-server/**"
       ],
-      "automerge": false
+      "enabled": false
     },
     {
       "matchManagers": [

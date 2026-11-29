@@ -5,6 +5,7 @@
   ],
   "extends": [
     "config:recommended",
+    "docker:pinDigests",
     "helpers:pinGitHubActionDigests",
     ":pinDevDependencies"
   ],
@@ -28,7 +29,7 @@
         "openso-client/**",
         "openso-server/**"
       ],
-      "automerge": false
+      "enabled": false
     },
     {
       "matchManagers": [

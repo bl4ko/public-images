@@ -68,15 +68,6 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/\\.github/workflows/.+\\.yml$/"
-      ],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+\\w+:\\s+(?<currentValue>\\S+)"
-      ]
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
         "/(^|/)Dockerfile$/"
       ],
       "matchStrings": [

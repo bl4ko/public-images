@@ -15,11 +15,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # renovate: datasource=docker depName=ghcr.io/paperless-ngx/paperless-ngx
-      PAPERLESS_VERSION: "2.20.13"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - id: tag
+        run: echo "v=$(sed -n 's/^FROM ghcr.io\/paperless-ngx\/paperless-ngx:\([^@ ]*\).*/\1/p' paperless-ngx/Dockerfile | head -1)" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
 
@@ -39,6 +39,6 @@ jobs:
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: |
             ghcr.io/bl4ko/paperless-ngx:latest
-            ghcr.io/bl4ko/paperless-ngx:${{ env.PAPERLESS_VERSION }}
+            ghcr.io/bl4ko/paperless-ngx:${{ steps.tag.outputs.v }}
           cache-from: type=gha,scope=paperless-ngx
           cache-to: type=gha,scope=paperless-ngx,mode=max

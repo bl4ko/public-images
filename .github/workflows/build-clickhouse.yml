@@ -19,16 +19,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # renovate: datasource=docker depName=docker.io/clickhouse/clickhouse-server
-      CLICKHOUSE_VERSION: 26.8.36.3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       - id: tag
-        run: echo "n=$(git rev-list --count HEAD -- clickhouse)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "n=$(git rev-list --count HEAD -- clickhouse)" >> "$GITHUB_OUTPUT"
+          echo "v=$(sed -n 's/^FROM docker.io\/clickhouse\/clickhouse-server:\([^@ ]*\).*/\1/p' clickhouse/Dockerfile | head -1)" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
 
@@ -48,6 +47,6 @@ jobs:
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           sbom: true
           tags: |
-            ghcr.io/bl4ko/clickhouse:${{ env.CLICKHOUSE_VERSION }}-${{ steps.tag.outputs.n }}
+            ghcr.io/bl4ko/clickhouse:${{ steps.tag.outputs.v }}-${{ steps.tag.outputs.n }}
           cache-from: type=gha,scope=clickhouse
           cache-to: type=gha,scope=clickhouse,mode=max

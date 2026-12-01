@@ -1,0 +1,78 @@
+name: Build images
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: matrix
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          all=true
+          changed=
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            all=false
+            changed="$(git diff --name-only "$BASE_SHA...$HEAD_SHA")"
+          fi
+          if grep -qx .github/workflows/build.yml <<<"$changed"; then all=true; fi
+          matrix='[]'
+          for dir in buildkit-rootless caddy-cloudflare caddy-crowdsec clickhouse democratic-csi local-roborock-server olympus-check-k8s olympus-ci-flutter paperless-ngx; do
+            if [ "$all" = false ] && ! grep -q "^$dir/" <<<"$changed"; then continue; fi
+            f="$dir/Dockerfile"
+            platform=linux/amd64,linux/arm64
+            suffix='-{n}'
+            case "$dir" in
+              buildkit-rootless) v="$(awk -F= '/^ARG BUILDKIT_VERSION=/ {print $2}' "$f")"; suffix='-rootless.{n}' ;;
+              caddy-cloudflare) v="$(sed -n 's/^FROM caddy:\([0-9.]*\)-.*/\1/p' "$f" | head -1)" ;;
+              caddy-crowdsec) v="$(sed -n 's/^FROM caddy:\([0-9.]*\)-.*/\1/p' "$f" | head -1)"; platform=linux/amd64 ;;
+              clickhouse) v="$(sed -n 's|^FROM docker.io/clickhouse/clickhouse-server:\([^@ ]*\).*|\1|p' "$f" | head -1)" ;;
+              democratic-csi) v="$(sed -n 's|^FROM docker.io/democraticcsi/democratic-csi:\([^@ ]*\).*|\1|p' "$f" | head -1)"; suffix='-bl4ko.{n}' ;;
+              local-roborock-server) v="$(awk -F= '/^ARG LOCAL_ROBOROCK_SERVER_REF=/ {print $2}' "$f")" ;;
+              olympus-check-k8s) v="$(sed -n 's|^FROM docker.io/alpine/k8s:\([^@]*\)@.*|\1|p' "$f")"; platform=linux/amd64 ;;
+              olympus-ci-flutter) v="$(awk -F= '/^ARG FLUTTER_VERSION=/ {print $2}' "$f")"; platform=linux/amd64 ;;
+              paperless-ngx) v="$(sed -n 's|^FROM ghcr.io/paperless-ngx/paperless-ngx:\([^@ ]*\).*|\1|p' "$f" | head -1)" ;;
+            esac
+            if [ -z "$v" ]; then echo "::error file=$f::cannot read the image version"; exit 1; fi
+            matrix="$(jq -c --arg dir "$dir" --arg tags "ghcr.io/bl4ko/$dir:$v$suffix" --arg platform "$platform" '. + [{dir: $dir, tags: $tags, platform: $platform}]' <<<"$matrix")"
+          done
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: build ${{ matrix.dir }}
+    needs: images
+    if: needs.images.outputs.matrix != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.images.outputs.matrix) }}
+    permissions:
+      contents: read
+      packages: write
+    uses: bl4ko/shared-actions/.github/workflows/build_image.yml@c56b85849bbc9b1c48684cfc12187ae0caefb59d # main
+    with:
+      context: ${{ matrix.dir }}
+      tags: ${{ matrix.tags }}
+      platform: ${{ matrix.platform }}
+      runs-on: ubuntu-latest
+      push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}

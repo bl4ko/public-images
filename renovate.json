@@ -5,6 +5,7 @@
   ],
   "extends": [
     "config:recommended",
+    "docker:pinDigests",
     "helpers:pinGitHubActionDigests",
     ":pinDevDependencies"
   ],
@@ -28,7 +29,7 @@
         "openso-client/**",
         "openso-server/**"
       ],
-      "automerge": false
+      "enabled": false
     },
     {
       "matchManagers": [
@@ -73,6 +74,16 @@
       "matchStrings": [
         "# renovate-commit: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)\\s+ARG \\w+_COMMIT=(?<currentDigest>[0-9a-f]{40})"
       ]
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)Dockerfile$/"
+      ],
+      "matchStrings": [
+        "--replace (?<depName>[^=\\s]+)=[^@\\s]+@(?<currentValue>v[^\\s]+)"
+      ],
+      "datasourceTemplate": "go"
     }
   ],
   "platformAutomerge": true,

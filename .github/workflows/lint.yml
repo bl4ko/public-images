@@ -1,0 +1,17 @@
+name: lint
+permissions:
+  contents: read
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event.action }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    if: github.event.action != 'edited' || github.event.changes.title
+    uses: bl4ko/shared-actions/.github/workflows/lint.yml@d22d269822b67a74ef039c7ca33d900817c8cc05 # v1.22.0
+    with:
+      runs-on: ubuntu-latest

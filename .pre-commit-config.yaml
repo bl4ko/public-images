@@ -1,24 +1,42 @@
 repos:
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+  - repo: local
     hooks:
       - id: trailing-whitespace
+        name: trailing-whitespace
+        entry: trailing-whitespace-fixer
+        language: system
         exclude: \.patch$
+        types: [text]
       - id: end-of-file-fixer
+        name: end-of-file-fixer
+        entry: end-of-file-fixer
+        language: system
+        types: [text]
       - id: check-merge-conflict
+        name: check-merge-conflict
+        entry: check-merge-conflict
+        language: system
+        types: [text]
       - id: check-added-large-files
+        name: check-added-large-files
+        entry: check-added-large-files
+        language: system
       - id: detect-private-key
+        name: detect-private-key
+        entry: detect-private-key
+        language: system
+        types: [text]
       - id: no-commit-to-branch
+        name: no-commit-to-branch
+        entry: no-commit-to-branch
+        language: system
+        pass_filenames: false
+        always_run: true
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
     hooks:
       - id: gitleaks
-
-  - repo: https://github.com/streetsidesoftware/cspell-cli
-    rev: v10.5.0
-    hooks:
-      - id: cspell
 
   - repo: local
     hooks:

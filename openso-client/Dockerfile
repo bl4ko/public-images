@@ -39,6 +39,8 @@ FROM docker.io/library/ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e807009
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Change the date to take new Ubuntu security updates on a cached build.
+ARG UBUNTU_REFRESH=2026-12-02
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \

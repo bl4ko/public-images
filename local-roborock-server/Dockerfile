@@ -20,11 +20,14 @@ RUN set -eux; \
 
 FROM python:3.13-slim
 
+ARG DEBIAN_REFRESH=2026-12-05
+
 LABEL org.opencontainers.image.source="https://github.com/Python-roborock/local_roborock_server" \
       org.opencontainers.image.description="Roborock local server rebuilt on a current base with patched dependencies" \
       org.opencontainers.image.licenses="MIT"
 
-RUN apt-get update \
+RUN : "${DEBIAN_REFRESH}" \
+    && apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends coturn mosquitto \
     && rm -rf /var/lib/apt/lists/* \

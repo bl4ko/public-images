@@ -70,7 +70,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: bl4ko/shared-actions/.github/workflows/build_image.yml@a00f367dc9ea44f9be8e2a295322a54f6656a52b # main
+    uses: bl4ko/shared-actions/.github/workflows/build_image.yml@5785208f2181cd7f3521da60a0bfba12512ca9f1 # main
     with:
       context: ${{ matrix.dir }}
       tags: ${{ matrix.tags }}

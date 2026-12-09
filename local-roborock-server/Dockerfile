@@ -20,7 +20,7 @@ RUN set -eux; \
 
 FROM python:3.13-slim
 
-ARG DEBIAN_REFRESH=2026-12-05
+ARG DEBIAN_REFRESH=2026-12-09
 
 LABEL org.opencontainers.image.source="https://github.com/Python-roborock/local_roborock_server" \
       org.opencontainers.image.description="Roborock local server rebuilt on a current base with patched dependencies" \

@@ -12,9 +12,14 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       HAPPY_COMMIT: e3e61d13f47f3f7ae6cf53f315033af3d9dad04c
     steps:

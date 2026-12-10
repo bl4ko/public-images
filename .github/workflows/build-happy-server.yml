@@ -15,16 +15,26 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAPPY_COMMIT: e3e61d13f47f3f7ae6cf53f315033af3d9dad04c
     steps:
-      - name: Clone upstream happy (latest main)
-        run: git clone --depth 1 https://github.com/slopus/happy.git happy
+      - name: Clone upstream happy at pinned commit
+        run: |
+          [[ "${HAPPY_COMMIT}" =~ ^[0-9a-f]{40}$ ]]
+          git init happy
+          git -C happy remote add origin https://github.com/slopus/happy.git
+          git -C happy fetch --depth 1 origin "${HAPPY_COMMIT}"
+          git -C happy checkout --detach FETCH_HEAD
+          test "$(git -C happy rev-parse HEAD)" = "${HAPPY_COMMIT}"
 
-      - name: Set version from upstream commit
+      - name: Set version from pinned commit
         id: version
-        run: echo "sha=$(cd happy && git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+        run: echo "sha=${HAPPY_COMMIT:0:7}" >> "$GITHUB_OUTPUT"
 
       - name: Patch Dockerfile to copy patches directory
-        run: sed -i '/^COPY scripts .\/scripts$/a COPY patches ./patches' happy/Dockerfile
+        run: |
+          sed -i '/^COPY scripts .\/scripts$/a COPY patches ./patches' happy/Dockerfile
+          grep -qxF 'COPY patches ./patches' happy/Dockerfile
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 

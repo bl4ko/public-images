@@ -3,7 +3,7 @@ FROM docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a
 FROM docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e AS loki
 FROM docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189 AS alloy
 
-FROM ghcr.io/bl4ko/ci-tools:v1.22.4@sha256:56d29a6a62fbb59924b3015bb12a9bfd6d865acfcb34abe4e666c57d8c5adb4f
+FROM ghcr.io/bl4ko/ci-tools:v1.22.5@sha256:dbb46b5c5dd095c9ff357f104d4c9ad948612783c12203d41b891e29d8c7f118
 LABEL org.opencontainers.image.source=https://github.com/bl4ko/public-images
 USER root
 RUN apt-get update \

@@ -8,8 +8,8 @@ RUN git config --global user.name build && git config --global user.email build@
 
 FROM gobuild AS buildkit
 # renovate-commit: datasource=github-tags depName=moby/buildkit
-ARG BUILDKIT_VERSION=v0.35.1
-ARG BUILDKIT_COMMIT=412cc86ad3c4252b82e929f9b1b1ad167376ded8
+ARG BUILDKIT_VERSION=v0.35.2
+ARG BUILDKIT_COMMIT=44bd8481ac316b532d5514834d7796cfcd1f4ec6
 ADD --keep-git-dir=true --checksum=${BUILDKIT_COMMIT} https://github.com/moby/buildkit.git?ref=${BUILDKIT_VERSION} /src
 WORKDIR /src
 ARG TARGETPLATFORM

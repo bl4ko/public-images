@@ -37,7 +37,7 @@ jobs:
           fi
           if grep -qx .github/workflows/build.yml <<<"$changed"; then all=true; fi
           matrix='[]'
-          for dir in buildkit-rootless caddy-cloudflare caddy-crowdsec clickhouse democratic-csi local-roborock-server olympus-check-k8s olympus-ci-flutter paperless-ngx rule-tests; do
+          for dir in buildkit-rootless caddy-cloudflare caddy-crowdsec clickhouse democratic-csi local-roborock-server olympus-check-k8s paperless-ngx rule-tests; do
             if [ "$all" = false ] && ! grep -q "^$dir/" <<<"$changed"; then continue; fi
             f="$dir/Dockerfile"
             platform=linux/amd64,linux/arm64
@@ -50,7 +50,6 @@ jobs:
               democratic-csi) v="$(sed -n 's|^FROM docker.io/democraticcsi/democratic-csi:\([^@ ]*\).*|\1|p' "$f" | head -1)"; suffix='-bl4ko.{n}' ;;
               local-roborock-server) v="$(awk -F= '/^ARG LOCAL_ROBOROCK_SERVER_REF=/ {print $2}' "$f")" ;;
               olympus-check-k8s) v="$(sed -n 's|^FROM docker.io/alpine/k8s:\([^@]*\)@.*|\1|p' "$f")"; platform=linux/amd64 ;;
-              olympus-ci-flutter) v="$(awk -F= '/^ARG FLUTTER_VERSION=/ {print $2}' "$f")"; platform=linux/amd64 ;;
               paperless-ngx) v="$(sed -n 's|^FROM ghcr.io/paperless-ngx/paperless-ngx:\([^@ ]*\).*|\1|p' "$f" | head -1)" ;;
               rule-tests) v="$(sed -n 's|^FROM ghcr.io/bl4ko/ci-tools:\([^@]*\)@.*|\1|p' "$f")"; platform=linux/amd64 ;;
             esac

@@ -24,14 +24,6 @@
       "automerge": true
     },
     {
-      "matchFileNames": [
-        "sims4/**",
-        "openso-client/**",
-        "openso-server/**"
-      ],
-      "enabled": false
-    },
-    {
       "matchManagers": [
         "github-actions"
       ],

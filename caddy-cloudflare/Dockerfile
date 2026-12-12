@@ -4,7 +4,7 @@ RUN xcaddy build \
     --with github.com/caddy-dns/cloudflare \
     --replace golang.org/x/crypto=golang.org/x/crypto@v0.60.0 \
     --replace golang.org/x/net=golang.org/x/net@v0.64.0 \
-    --replace golang.org/x/text=golang.org/x/text@v0.44.0 \
+    --replace golang.org/x/text=golang.org/x/text@v0.45.0 \
     --replace google.golang.org/grpc=google.golang.org/grpc@v1.85.1 \
     --replace go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc=go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.24.0 \
     --replace go.opentelemetry.io/otel/sdk/log=go.opentelemetry.io/otel/sdk/log@v0.22.0 \

@@ -1,7 +1,7 @@
 FROM caddy:2.11.9-builder-alpine@sha256:eb9c50343f779a125fd9d5fc3fbafcde2bafb6d61454af0bdad174f3a4eb6ae6 AS builder
 
 RUN xcaddy build \
-    --with github.com/caddy-dns/cloudflare \
+    --with github.com/caddy-dns/cloudflare@v0.2.4 \
     --replace golang.org/x/crypto=golang.org/x/crypto@v0.61.0 \
     --replace golang.org/x/net=golang.org/x/net@v0.65.0 \
     --replace golang.org/x/text=golang.org/x/text@v0.45.0 \

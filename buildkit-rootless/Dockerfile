@@ -1,6 +1,6 @@
 FROM --platform=$BUILDPLATFORM tonistiigi/xx:1.10.0@sha256:40fe21f44bb8cddf1eb1226db190d0a984118f62ee02a91b77d99448d28264a6 AS xx
 
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS gobuild
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS gobuild
 RUN apk add --no-cache clang lld musl-dev file git pkgconfig
 COPY --from=xx / /
 ENV GOFLAGS=-mod=mod GOTOOLCHAIN=local CGO_ENABLED=0
@@ -14,7 +14,7 @@ ADD --keep-git-dir=true --checksum=${BUILDKIT_COMMIT} https://github.com/moby/bu
 WORKDIR /src
 ARG TARGETPLATFORM
 RUN rm -rf vendor && \
-    go get github.com/moby/go-archive@v0.3.3 && \
+    go get github.com/moby/go-archive@v0.3.3 golang.org/x/net@v0.64.0 && \
     git add -A && git commit -qm hardened && git tag -f ${BUILDKIT_VERSION} && \
     ldflags="-X github.com/moby/buildkit/version.Version=${BUILDKIT_VERSION} -X github.com/moby/buildkit/version.Revision=${BUILDKIT_COMMIT} -X github.com/moby/buildkit/version.Package=github.com/moby/buildkit" && \
     xx-go build -tags grpcnotrace -ldflags "$ldflags" -o /out/buildctl ./cmd/buildctl && \
@@ -34,11 +34,11 @@ WORKDIR /src
 ARG TARGETPLATFORM
 RUN xx-apk add --no-cache musl-dev gcc libseccomp-dev libseccomp-static
 RUN rm -rf vendor && \
-    go get golang.org/x/net@v0.62.0 && \
+    go get golang.org/x/net@v0.64.0 && \
     git add -A && git commit -qm hardened && git tag -f ${RUNC_VERSION} && \
     CGO_ENABLED=1 xx-go build -tags "apparmor seccomp netgo cgo static_build osusergo" -ldflags "-X main.gitCommit=${RUNC_COMMIT} -extldflags -static" -o /out/buildkit-runc . && \
     xx-verify --static /out/buildkit-runc && \
-    go version -m /out/buildkit-runc | grep -Eq '^[[:space:]]+dep[[:space:]]+golang.org/x/net[[:space:]]+v0.62.0[[:space:]]' && \
+    go version -m /out/buildkit-runc | grep -Eq '^[[:space:]]+dep[[:space:]]+golang.org/x/net[[:space:]]+v0.64.0[[:space:]]' && \
     go version -m /out/buildkit-runc | grep -Eq "^[[:space:]]+mod[[:space:]]+github.com/opencontainers/runc[[:space:]]+${RUNC_VERSION}[[:space:]]" && \
     go version -m /out/buildkit-runc | grep -Eq '^/out/buildkit-runc: go1\.27\.'
 
@@ -50,11 +50,11 @@ ADD --keep-git-dir=true --checksum=${ROOTLESSKIT_COMMIT} https://github.com/root
 WORKDIR /src
 ARG TARGETPLATFORM
 RUN rm -rf vendor && \
-    go get golang.org/x/net@v0.62.0 && \
+    go get golang.org/x/net@v0.64.0 && \
     git add -A && git commit -qm hardened && git tag -f ${ROOTLESSKIT_VERSION} && \
     xx-go build -o /out/rootlesskit ./cmd/rootlesskit && \
     xx-verify --static /out/rootlesskit && \
-    go version -m /out/rootlesskit | grep -Eq '^[[:space:]]+dep[[:space:]]+golang.org/x/net[[:space:]]+v0.62.0[[:space:]]' && \
+    go version -m /out/rootlesskit | grep -Eq '^[[:space:]]+dep[[:space:]]+golang.org/x/net[[:space:]]+v0.64.0[[:space:]]' && \
     go version -m /out/rootlesskit | grep -Eq "^[[:space:]]+mod[[:space:]]+github.com/rootless-containers/rootlesskit/v3[[:space:]]+${ROOTLESSKIT_VERSION}[[:space:]]" && \
     go version -m /out/rootlesskit | grep -Eq '^/out/rootlesskit: go1\.27\.'
 

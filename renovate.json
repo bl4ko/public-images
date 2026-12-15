@@ -76,7 +76,8 @@
         "/(^|/)Dockerfile$/"
       ],
       "matchStrings": [
-        "--replace (?<depName>[^=\\s]+)=[^@\\s]+@(?<currentValue>v[^\\s]+)"
+        "--replace (?<depName>[^=\\s]+)=[^@\\s]+@(?<currentValue>v[^\\s]+)",
+        "--with (?<depName>[^@\\s]+)@(?<currentValue>v[^\\s]+)"
       ],
       "datasourceTemplate": "go"
     }

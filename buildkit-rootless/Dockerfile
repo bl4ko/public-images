@@ -64,6 +64,7 @@ USER root
 COPY --from=buildkit /out/buildkitd /out/buildctl /usr/bin/
 COPY --from=runc /out/buildkit-runc /usr/bin/
 COPY --from=rootlesskit /out/rootlesskit /usr/bin/
+ARG ALPINE_REFRESH=2026-12-16
 RUN apk upgrade --no-cache && \
     rm -f /usr/bin/buildkit-cni-* && \
     chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap

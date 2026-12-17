@@ -12,6 +12,6 @@ concurrency:
 jobs:
   lint:
     if: github.event.action != 'edited' || github.event.changes.title
-    uses: bl4ko/shared-actions/.github/workflows/lint.yml@ef7fa6bf6cd0b6bb3f77ff311ec358861286b39a # main
+    uses: bl4ko/shared-actions/.github/workflows/lint.yml@21f795dbd664ea285bfce1d709eb6c50425791a4 # main
     with:
       runs-on: ubuntu-latest

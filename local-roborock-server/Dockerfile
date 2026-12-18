@@ -17,7 +17,7 @@ RUN set -eux; \
     grep -q 'cryptography>=50.0.0' /src/pyproject.toml; \
     grep -q 'Pillow>=13' /src/pyproject.toml; \
     python -m venv /opt/venv; \
-    /opt/venv/bin/pip install --no-cache-dir /src; \
+    /opt/venv/bin/pip install --no-cache-dir /src 'starlette>=1.11.0'; \
     /opt/venv/bin/python -m pip uninstall -y pip; \
     /opt/venv/bin/python -c 'import importlib.util, sys; sys.exit(importlib.util.find_spec("pip") is not None)'
 

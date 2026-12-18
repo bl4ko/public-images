@@ -2,7 +2,7 @@ FROM caddy:2.11.9-builder-alpine@sha256:9b3b78b3c3217d80a9c3b1ed0bef225f88a08b13
 
 RUN xcaddy build \
     --with github.com/caddy-dns/cloudflare@v0.2.4 \
-    --replace golang.org/x/crypto=golang.org/x/crypto@v0.61.0 \
+    --replace golang.org/x/crypto=golang.org/x/crypto@v0.62.0 \
     --replace golang.org/x/net=golang.org/x/net@v0.65.0 \
     --replace golang.org/x/text=golang.org/x/text@v0.45.0 \
     --replace google.golang.org/grpc=google.golang.org/grpc@v1.86.0 \

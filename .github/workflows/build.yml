@@ -37,7 +37,7 @@ jobs:
           fi
           if grep -qx .github/workflows/build.yml <<<"$changed"; then all=true; fi
           matrix='[]'
-          for dir in buildkit-rootless caddy-cloudflare caddy-crowdsec clickhouse democratic-csi local-roborock-server olympus-check-k8s paperless-ngx rule-tests; do
+          for dir in buildkit-rootless caddy-cloudflare caddy-crowdsec clickhouse democratic-csi glance local-roborock-server olympus-check-k8s paperless-ngx redis-exporter rule-tests; do
             if [ "$all" = false ] && ! grep -q "^$dir/" <<<"$changed"; then continue; fi
             f="$dir/Dockerfile"
             platform=linux/amd64,linux/arm64
@@ -48,9 +48,11 @@ jobs:
               caddy-crowdsec) v="$(sed -n 's/^FROM caddy:\([0-9.]*\)-.*/\1/p' "$f" | head -1)"; platform=linux/amd64 ;;
               clickhouse) v="$(sed -n 's|^FROM docker.io/clickhouse/clickhouse-server:\([^@ ]*\).*|\1|p' "$f" | head -1)" ;;
               democratic-csi) v="$(sed -n 's|^FROM docker.io/democraticcsi/democratic-csi:\([^@ ]*\).*|\1|p' "$f" | head -1)"; suffix='-bl4ko.{n}' ;;
+              glance) v="$(awk -F= '/^ARG GLANCE_VERSION=/ {print $2}' "$f")" ;;
               local-roborock-server) v="$(awk -F= '/^ARG LOCAL_ROBOROCK_SERVER_REF=/ {print $2}' "$f")" ;;
               olympus-check-k8s) v="$(sed -n 's|^FROM docker.io/alpine/k8s:\([^@]*\)@.*|\1|p' "$f")"; platform=linux/amd64 ;;
               paperless-ngx) v="$(sed -n 's|^FROM ghcr.io/paperless-ngx/paperless-ngx:\([^@ ]*\).*|\1|p' "$f" | head -1)" ;;
+              redis-exporter) v="$(sed -n 's|^FROM docker.io/oliver006/redis_exporter:\([^@ ]*\)-alpine@.*|\1|p' "$f")" ;;
               rule-tests) v="$(sed -n 's|^FROM ghcr.io/bl4ko/ci-tools:\([^@]*\)@.*|\1|p' "$f")"; platform=linux/amd64 ;;
             esac
             if [ -z "$v" ]; then echo "::error file=$f::cannot read the image version"; exit 1; fi

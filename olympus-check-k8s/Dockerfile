@@ -1,6 +1,6 @@
 FROM ghcr.io/kyverno/kyverno-cli:v1.19.2@sha256:322ec5044d600930cb3af0e56dc33154a2d1d1fba58f4cadad3f47be7e78b11c AS kyverno
 
-FROM docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887
+FROM docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9
 LABEL org.opencontainers.image.source=https://github.com/bl4ko/public-images
 RUN apk add --no-cache python3
 COPY --from=kyverno /ko-app/kubectl-kyverno /usr/local/bin/kyverno

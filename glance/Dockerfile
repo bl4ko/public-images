@@ -6,7 +6,7 @@ ADD --checksum=${GLANCE_COMMIT} https://github.com/glanceapp/glance.git?ref=${GL
 WORKDIR /src
 ENV GOFLAGS=-mod=mod GOTOOLCHAIN=local CGO_ENABLED=0
 ARG TARGETOS TARGETARCH
-RUN go get golang.org/x/net@v0.64.0 github.com/andybalholm/brotli@v1.2.7 && \
+RUN go get golang.org/x/net@v0.64.0 github.com/andybalholm/brotli@v1.2.7 github.com/klauspost/compress@v1.20.5 && \
     GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath \
       -ldflags "-s -w -X github.com/glanceapp/glance/internal/glance.buildVersion=${GLANCE_VERSION}" \
       -o /out/glance . && \

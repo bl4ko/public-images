@@ -1,4 +1,3 @@
 {
-  "exclude": ["caddy-*/Dockerfile"],
-  "pip-allow": ["local-roborock-server/Dockerfile"]
+  "exclude": ["caddy-*/Dockerfile"]
 }

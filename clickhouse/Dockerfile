@@ -1,4 +1,4 @@
-FROM docker.io/clickhouse/clickhouse-server:26.12.10.4@sha256:5d350b356ba0830b80b094c719d6c46daa0ce1954b9c127b29dc261c8e39e383 AS clickhouse
+FROM docker.io/clickhouse/clickhouse-server:26.12.11.7@sha256:b9d66949963a8cee6384a1f2640d96b6de44db53307a69475f790efc08bdc1bb AS clickhouse
 
 FROM gcr.io/distroless/base-nossl-debian13:nonroot@sha256:a6d287ece9070d33e24682f426e24c95f3ee30ca5a5ffc0826d6be87aba0441b AS base
 

@@ -17,14 +17,17 @@ RUN apt-get update -q \
       libxdamage1 libxext6 libxfixes3 libxkbcommon0 libxrandr2 \
       fonts-liberation fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/* \
+ && groupadd -g 65532 nonroot \
+ && useradd -u 65532 -g 65532 -M -d /tmp -s /bin/sh nonroot \
  && mkdir -p /opt/playwright /work \
  && PLAYWRIGHT_BROWSERS_PATH=/opt/playwright uvx --python python3.12 --from "playwright==${PLAYWRIGHT_VERSION}" playwright install chromium \
  && printf '%s' "${PLAYWRIGHT_VERSION}" > /opt/playwright/.pw-ver \
- && chown -R 1000:1000 /opt/playwright /work
+ && chmod -R a+rX /opt/playwright \
+ && chown -R 65532:65532 /opt/playwright /work
 ENV PATH="/usr/lib/postgresql/16/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
     PLAYWRIGHT_BROWSERS_PATH="/opt/playwright" \
     HOME="/tmp" \
     LC_ALL="C.UTF-8" \
     LANG="C.UTF-8"
-USER 1000:1000
+USER 65532:65532
 WORKDIR /work

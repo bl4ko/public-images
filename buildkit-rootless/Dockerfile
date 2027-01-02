@@ -27,8 +27,8 @@ RUN rm -rf vendor && \
 
 FROM gobuild AS runc
 # renovate-commit: datasource=github-tags depName=opencontainers/runc
-ARG RUNC_VERSION=v1.5.3
-ARG RUNC_COMMIT=46365c62967c76a765a5e347f48f0c7b3b571fe9
+ARG RUNC_VERSION=v1.6.1
+ARG RUNC_COMMIT=37b7bd4ed6b544b5fe01ef2787252aff23531f21
 ADD --keep-git-dir=true --checksum=${RUNC_COMMIT} https://github.com/opencontainers/runc.git?ref=${RUNC_VERSION} /src
 WORKDIR /src
 ARG TARGETPLATFORM

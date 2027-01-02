@@ -1,6 +1,6 @@
 FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
-FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 LABEL org.opencontainers.image.source=https://github.com/bl4ko/public-images
 ARG DEBIAN_FRONTEND=noninteractive
 ARG PLAYWRIGHT_VERSION=1.64.1
